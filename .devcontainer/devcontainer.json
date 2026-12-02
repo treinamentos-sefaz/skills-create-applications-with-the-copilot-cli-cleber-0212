@@ -1,0 +1,37 @@
+{
+  "name": "Exercício de calculadora com o Copilot CLI",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "installDirectlyFromGitHubRelease": true,
+      "version": "latest"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "files.autoSave": "afterDelay",
+        "workbench.startupEditor": "none",
+        "terminal.integrated.hideOnLastClosed": false,
+        "terminal.integrated.defaultLocation": "editor",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.automationProfile.linux": null,
+        "terminal.integrated.showOnStartup": "always"
+      }
+    }
+  },
+  "postCreateCommand": "echo '🚀 Boas-vindas ao exercício do Copilot CLI!' && echo '' && echo '📝 Para instalar a versão standalone do GitHub Copilot CLI:' && echo '   Execute: npm install -g @github/copilot' && echo '' && echo '📝 Depois, inicie o Copilot CLI executando:' && echo '   copilot' && echo '' && echo '📖 Abra o README.md para começar o exercício!' && echo '' && npm install && bash .devcontainer/postCreate.sh",
+  "postStartCommand": "bash .devcontainer/postStart.sh",
+  "onCreateCommand": "chmod +x .devcontainer/setup.sh 2>/dev/null || true",
+  "portsAttributes": {
+    "3000": {
+      "label": "Aplicação",
+      "onAutoForward": "notify"
+    }
+  },
+  "remoteUser": "node"
+}
